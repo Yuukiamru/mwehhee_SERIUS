@@ -1,676 +1,323 @@
 /* =========================
-   RESET
+   RESET & PAGE
 ========================= */
-
-* {
-    box-sizing: border-box;
-}
-
+* { box-sizing: border-box; }
 
 body {
-
     margin: 0;
-
-    width: 100vw;
-    height: 100vh;
-
-
+    width: 100%;
+    min-height: 100vh;
     display: flex;
-
     justify-content: center;
     align-items: center;
-
-
+    overflow: hidden;
     background: #202020;
-
-
-    font-family:
-        "Segoe UI",
-        Arial,
-        sans-serif;
-
+    font-family: "Inter", Arial, sans-serif;
 }
 
-
-
 /* =========================
-   CONTAINER
+   ENVELOPE SCENE
 ========================= */
-
-
 .container {
-
     position: relative;
-
     width: 400px;
     height: 350px;
-
 }
-
-
-
-
-
-/* =========================
-   AMPLOP
-========================= */
-
 
 .envelope {
-
     position: absolute;
-
     width: 280px;
     height: 170px;
-
-
-    top:25%;
-    left:15%;
-
+    top: 25%;
+    left: 15%;
 }
-
-
-
-
-
-/* =========================
-   BELAKANG AMPLOP
-========================= */
-
 
 .envelope-back {
-
-
-    position:absolute;
-
-
-    width:280px;
-    height:170px;
-
-
-    background-image:url("foto/belakang.jpg");
-    background-size:cover;
-    background-position:center;
-
-
-    border-radius:12px;
-
-
-    border:
-    3px solid #8b5a2b;
-
-
-
-    box-shadow:
-
-        0 10px 25px rgba(0,0,0,.35);
-
-
-
-            z-index:1;
-
-            }
-
-
-
-
-
-            /* =========================
-               KERTAS SURAT
-               ========================= */
-
-               
-.paper {
-
-
-    position:absolute;
-
-
-    width:260px;
-    height: 250px;
-
-
-    left:70px;
-    top:0px;
-
-    overflow:hidden;
-    overflow-wrap: break-word;
-    word-wrap: break-word;
-
-
-    background-image:url("foto/kerta.jpg");
-    background-size:cover;
-    background-position:center;
-
-
-    border-radius:10px;
-
-
-    padding:15px;
-
-
-
-    box-shadow:
-
-    0 15px 40px rgba(0,0,0,.35);
-
-
-
-    z-index:2;
-
-
-
-    opacity:0;
-
-
-
-    transform:
-
-    translateY(0)
-
-    scale(.9);
-
-
-
-    transition:.8s ease;
-
+    position: absolute;
+    width: 280px;
+    height: 170px;
+    background-image: url("foto/belakang.jpg");
+    background-size: cover;
+    background-position: center;
+    border: 3px solid #8b5a2b;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.35);
+    z-index: 1;
 }
 
+/* =========================
+   LETTER / PHYSICAL CARD
+========================= */
+.paper {
+    position: absolute;
+    width: 260px;
+    height: 250px;
+    left: 70px;
+    top: 0;
+    overflow: hidden;
+    overflow-wrap: break-word;
+    background-image: url("foto/kerta.jpg");
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+    padding: 60px 40px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.35);
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(0) scale(.9);
+    transition: .8s ease;
+    isolation: isolate;
+}
 
+.letter-header,
+.letter-content {
+    position: relative;
+    z-index: 2;
+}
 
+.letter-header {
+    text-align: center;
+    margin: 0 0 17px;
+}
 
 .letter-header h1 {
-
-
-    margin:0;
-
-
-    text-align:center;
-
-    font-family: "Edu VIC WA NT Hand", cursive;
-    font-optical-sizing: auto;
+    margin: 0;
+    color: #49372f;
+    font-family: "Great Vibes", cursive;
+    font-size: 2.35rem;
     font-weight: 400;
-    font-style: normal;
-
-    font-size: 1.5rem;
-
+    line-height: 1.15;
 }
 
-
-
+.title-bow {
+    display: block;
+    width: 66px;
+    height: 27px;
+    margin: 5px auto 0;
+}
 
 .letter-content {
-
-
-    padding-left:30px;
-    padding-right:0px;
-
-    font-family: "Edu VIC WA NT Hand", cursive;
-    font-optical-sizing: auto;
+    color: #4A3B32;
+    font-family: "Inter", Georgia, serif;
+    font-size: .76rem;
     font-weight: 400;
-    font-style: normal;
-
-    font-size: 0.9rem;
-
-
-    line-height:1.5rem;
-
+    line-height: 1.65;
+    letter-spacing: .005em;
 }
 
+.letter-content p {
+    margin: 0 0 12px;
+}
 
+.letter-content .signature {
+    margin: 16px 0 0 auto;
+    width: max-content;
+    max-width: 100%;
+    text-align: center;
+    color: #594237;
+    font-family: "Great Vibes", cursive;
+    line-height: 1;
+}
 
+.signature .signoff {
+    display: block;
+    font-size: 1.25rem;
+}
 
+.signature .brand-signature {
+    display: block;
+    margin-top: 1px;
+    font-size: 2rem;
+}
 
+.signature-mark {
+    display: block;
+    width: 105px;
+    height: 17px;
+    margin: -1px auto 0;
+    overflow: visible;
+}
 
+.signature-mark path {
+    fill: none;
+    stroke: #594237;
+    stroke-width: 1.15;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.corner-flower {
+    position: absolute;
+    z-index: 1;
+    width: 118px;
+    height: auto;
+    opacity: .7;
+    pointer-events: none;
+}
+
+.corner-flower--top {
+    top: 0;
+    right: 0;
+    width: 112px;
+}
+
+.corner-flower--bottom {
+    bottom: 0;
+    left: 0;
+    width: 126px;
+}
 
 /* =========================
-   DEPAN AMPLOP
+   ENVELOPE FRONT & FLAP
 ========================= */
-
-
 .envelope-front {
-
-
-    position:absolute;
-
-
-    width:280px;
-    height:170px;
-
-
-    background-image:url("foto/depan.jpg");
-    background-size:cover;
-    background-position:center;
-
-
-    border-radius:12px;
-
-
-
-
-
-
-    z-index:3;
-
+    position: absolute;
+    width: 280px;
+    height: 170px;
+    background-image: url("foto/depan.jpg");
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    z-index: 3;
 }
-
-
-
-
-
-
-
-/* =========================
-   TUTUP AMPLOP
-========================= */
-
 
 .envelope-flap {
-
-
-    position:absolute;
-
-
-    width:280px;
-    height:90px;
-
-
-    left:0;
-    top:0;
-
-    border-radius:12px;
-
-    background-image:url("foto/Intersect.jpg");
-    background-size:cover;
-    
-
-    clip-path:polygon(
-    0 0,
-    50% 100%,
-    100% 0
-    );
-
-    transform-origin:top;
-
-
-
-    transition:.8s ease;
-
-
-
-    z-index:4;
-
+    position: absolute;
+    width: 280px;
+    height: 90px;
+    left: 0;
+    top: 0;
+    border-radius: 12px;
+    background-image: url("foto/Intersect.jpg");
+    background-size: cover;
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    transform-origin: top;
+    transition: .8s ease;
+    z-index: 4;
 }
 
-
-
-
-
-
-
 /* =========================
-   PITA
+   ENVELOPE RIBBON BUTTON
 ========================= */
-
-
 .ribbon {
-
     position: absolute;
-
     left: 35%;
     top: 35%;
-
     width: 120px;
     height: 120px;
-
     border: none;
     background: transparent;
-
     cursor: pointer;
-
     z-index: 5;
-
     transition: .3s;
-
     padding: 0;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
 }
 
 .ribbon img {
-
     width: 100%;
     height: 100%;
-
     object-fit: contain;
-
     pointer-events: none;
-
 }
 
-
-
-
-.ribbon:hover {
-
-    transform:scale(1.15);
-
-}
-
-
-
-
-
-
+.ribbon:hover { transform: scale(1.15); }
 
 /* =========================
-   AMPLOP TERBUKA
+   OPEN / EXPAND ANIMATION
 ========================= */
-
-
 .container.open .paper {
-
-
-    opacity:1;
-
-
-    transform:
-
-    translateY(-20px)
-
-    scale(1);
-
+    opacity: 1;
+    transform: translateY(-20px) scale(1);
 }
-
-
-
 
 .container.open .envelope-flap {
-
-
-    transform:
-
-    rotateX(180deg);
-
-
-
-    z-index:1;
-
+    transform: rotateX(180deg);
+    z-index: 1;
 }
-
-
-
-
-
-
-
-/* =========================
-   KERTAS FULL
-========================= */
-
 
 .container.show-paper .paper {
-
-
-    animation:
-
-    paper-expand 1s ease forwards;
-
+    animation: paper-expand 1s ease forwards;
 }
-
-
-
-
-
 
 @keyframes paper-expand {
-
-
     0% {
-
-
-        width:260px;
-
-        height:250px;
-
-
-        transform:
-
-        translateY(0)
-
-        scale(.9);
-
+        width: 260px;
+        height: 250px;
+        transform: translateY(0) scale(.9);
     }
-
-
-
     50% {
-
-
-        height:250px;
-
-
-        transform:
-
-        translateY(-170px)
-
-        scale(1);
-
+        height: 250px;
+        transform: translateY(-170px) scale(1);
     }
-
-
-
     100% {
-
-
-        width:350px;
-
-
-        height:650px;
-
-
-        left:25px;
-
-        top:20px;
-
-
-
-        transform:
-
-        translateY(-170px)
-
-        scale(1);
-
+        width: 350px;
+        height: 650px;
+        left: 25px;
+        top: 20px;
+        transform: translateY(-170px) scale(1);
     }
-
 }
-
-
-
-
-
-
-
-/* =========================
-   AMPLOP TURUN HILANG
-========================= */
-
 
 .container.show-paper .envelope {
-
-
-    animation:
-
-    envelope-hide 1s ease forwards;
-
+    animation: envelope-hide 1s ease forwards;
 }
-
-
-
-
 
 @keyframes envelope-hide {
-
-
-    from {
-
-
-        opacity:1;
-
-
-        transform:
-
-        translateY(0);
-
-    }
-
-
-
-    to {
-
-
-        opacity:0;
-
-
-        transform:
-
-        translateY(250px)
-
-        scale(.8);
-
-    }
-
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(250px) scale(.8); }
 }
-
-
-
-
-
-
-
 
 /* =========================
    MEMORY FLOWER EFFECT
 ========================= */
-
-
 .memory {
-
-
-    position:fixed;
-
-
-    inset:0;
-
-
-    width:100vw;
-
-    height:100vh;
-
-
-    overflow:hidden;
-
-
-
-    background:
-
-    rgba(0,0,0,.75);
-
-
-
-    opacity:0;
-
-
-    pointer-events:none;
-
-
-
-    z-index:100;
-
-
-
-    transition:
-
-    opacity .8s ease;
-
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: rgba(0,0,0,.75);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 100;
+    transition: opacity .8s ease;
 }
 
-
-
-
-
-.memory.show {
-
-
-    opacity:1;
-
-}
-
-
-
-
-
+.memory.show { opacity: 1; }
 
 .memory img {
-
-
-    position:absolute;
-
-
-    object-fit:contain;
-
-
-
-    filter:
-
-    drop-shadow(
-
-    0 15px 30px rgba(0,0,0,.5)
-
-    );
-
-
-
-    /*
-    MATIKAN ANIMASI CSS
-    karena animasi dikontrol JS
-    */
-
-
-    animation:none;
-
-
-
-    /*
-    TRANSISI UNTUK:
-    - bunga membesar
-    - bunga mengecil
-    - fade out
-    */
-
-
-    transition:
-
-    opacity 0.3s ease,
-
-    transform 0.3s ease;
-
+    position: absolute;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 30px rgba(0,0,0,.5));
+    animation: none;
+    transition: opacity .3s ease, transform .3s ease;
 }
 
 #canvas {
-
     position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 110;
+}
 
-    inset:0;
+/* =========================
+   SMALL SCREENS
+========================= */
+@media (max-width: 480px) {
+    .container {
+        transform: scale(.82);
+        transform-origin: center;
+    }
+}
 
-    width:100vw;
-    height:100vh;
-
-    pointer-events:none;
-
-    z-index:110;
-
+@media (max-height: 720px) {
+    .container {
+        transform: scale(.82);
+        transform-origin: center;
+    }
 }
