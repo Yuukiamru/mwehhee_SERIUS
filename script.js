@@ -75,31 +75,28 @@ window.addEventListener(
 const letterData = {
 
 
-    title: "Please Read This",
+    title: "Thank-you note",
 
 
     content: `
     <p>
-        Terima kasih, semesta,<br>
-        di antara bisingnya dunia dan riuhnya kepala,
-        engkau masih menghadirkanku pada hal-hal sederhana yang mampu menenangkan jiwa.
+        Terima kasih banyak sudah mempercayakan D’YFleur untuk menjadi bagian dari momen spesialmu ♡<br>
     </p>
 
     <p>
-        Semoga langkahmu selalu dipertemukan dengan jalan yang baik,
-        semoga hatimu tetap memiliki ruang untuk tenang di tengah segala keresahan,
-        semoga hari-harimu dipenuhi oleh hal-hal kecil yang sering luput disadari —
-        senyum yang datang tanpa rencana, kabar baik yang sederhana,
-        waktu yang cukup untuk beristirahat, dan keberanian untuk terus melangkah.
+    Baik itu bouquet pilihan kami maupun custom bouquet yang kamu pesan,
+    setiap rangkaian dibuat dengan sepenuh hati,
+    untuk menyampaikan perasaan baik,
+    menghadirkan kebahagiaan,
+    dan menemani hari-harimu dengan lebih indah.
     </p>
 
     <p>
-        Semoga kamu selalu menemukan alasan untuk bersyukur,
-        bukan hanya ketika hal besar hadir dalam hidupmu,
-        tetapi juga dalam diamnya pagi, hangatnya percakapan,
-        dan setiap momen kecil yang mengingatkan bahwa hidup adalah anugerah yang patut dihargai.
+    Kami berharap setiap bunga yang kamu terima dapat membawa senyum,
+    menghangatkan hati,
+    dan menjadi bagian kecil dari kenangan berharga bersama orang-orang yang kamu sayangi.
     </p>
-    <p>tetaplah hidup untuk hal-hal kecil yang kamu sukai.</P>
+    <p>Terima kasih telah memilih D’YFleur dan mendukung perjalanan kecil kami. Kepercayaanmu berarti banyak bagi kami ♡</P>
     
     `
 };
